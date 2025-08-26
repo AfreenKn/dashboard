@@ -1,23 +1,17 @@
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
+import DepartmentSelection from './components/DepartmentSelection';
+import departments from './data/departments';
 
 function App() {
+  const handleSelect = (departmentId) => {
+    console.log('Selected Department ID:', departmentId);
+    // You can route to a new page or open a modal here.
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <DepartmentSelection departments={departments} onSelect={handleSelect} />
     </div>
   );
 }
